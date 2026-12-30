@@ -42,7 +42,7 @@ function two(){const i=rnd(12);$("n2").textContent=i+1;$("v2").textContent=W[i]}
 const D=["Physical","Fire","Cold","Lightning","Chaos","Your choice"];
 function three(){const i=rnd(6);$("n3").textContent=i+1;$("v3").textContent=D[i]}
 $("r3").onclick=three;$("dmg").onchange=()=>{$("d3").hidden=!$("dmg").checked;if($("n3").textContent==="?")three()};
-const U=["A friend picks one of your items to destroy, each act","No spending gold for one act, friend’s pick","No life flask on one boss, friend’s pick","Self-found weapons only (including no guild box)","One active skill until Act 2","White and blue items only in Act 1","A friend names your character","Lucky escape, no curse"];
+const U=["A friend picks one of your items to destroy, each act","No spending gold for one act, friend’s pick","No life flask on one boss, friend’s pick","Self-found equipment only (including no guild box)","One active skill until Act 2","White and blue items only in Act 1","A friend names your character","Lucky escape, no curse"];
 function four(){const i=rnd(8);$("n4").textContent=i+1;$("v4").textContent=U[i]}
 $("r4").onclick=four;$("cur").onchange=()=>{$("d4").hidden=!$("cur").checked;if($("n4").textContent==="?")four()};
 U.forEach(u=>$("l4").appendChild(document.createElement("li")).textContent=u);
