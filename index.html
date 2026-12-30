@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PoE2 Build Dice</title>
+<meta name="claude:search" content="A two-dice build randomizer for Path of Exile 2. Roll a d10 for class (with a random ascendancy) and a d12 for weapon or playstyle, or reroll either one. Numbered tables work with physical dice.">
+<style>
+:root{--bg:#f4efe6;--card:#fff;--ink:#231d16;--mute:#6d6255;--acc:#8a3b12;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14110e;--card:#211c17;--ink:#efe6d8;--mute:#a99c8b;--acc:#e08a4a;--on:#1a1009;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14110e;--card:#211c17;--ink:#efe6d8;--mute:#a99c8b;--acc:#e08a4a;--on:#1a1009;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:16px}
+h1{font:700 24px Georgia,serif;margin:4px 0 12px}
+.die{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.n{font:700 30px Georgia,serif;color:var(--acc);min-width:44px;text-align:center}
+.v{flex:1;font-size:20px;font-weight:600}.v small{display:block;font-size:14px;font-weight:400;color:var(--mute)}.v small[hidden]{display:none}
+button{font:inherit;border:1px solid var(--acc);background:none;color:var(--acc);border-radius:8px;padding:8px 12px}
+#both{width:100%;background:var(--acc);color:var(--on);font-weight:700;padding:14px}
+h2{font-size:16px;margin:20px 0 4px}ol{margin:0;padding-left:28px;color:var(--mute)}
+</style></head><body><main>
+<h1>PoE2 Build Dice</h1>
+<p><label><input type="checkbox" id="asc"> Include ascendancy (optional)</label> <button id="ra" hidden>Reroll ascendancy</button></p>
+<div class="die"><div class="n" id="n1">?</div><div class="v" id="v1">Class</div><button id="r1">Reroll</button></div>
+<div class="die"><div class="n" id="n2">?</div><div class="v" id="v2">Weapon / style</div><button id="r2">Reroll</button></div>
+<button id="both">Roll both</button>
+<h2>d10: Class</h2><ol id="l1"></ol>
+<h2>d12: Weapon / style</h2><ol id="l2"></ol>
+</main><script>
+const C=[["Warrior","Titan","Warbringer","Smith of Kitava"],["Witch","Infernalist","Blood Mage","Lich"],["Ranger","Deadeye","Pathfinder"],["Huntress","Amazon","Ritualist","Spirit Walker"],["Sorceress","Stormweaver","Chronomancer","Disciple of Varashta"],["Mercenary","Tactician","Witchhunter","Gemling Legionnaire"],["Monk","Martial Artist","Invoker","Acolyte of Chayula"],["Druid","Oracle","Shaman"],["Duelist","Knight","Master-at-Arms"],["Shadow","Assassin","Infiltrator"]];
+const W=["Mace","Bow","Crossbow","Spear","Quarterstaff","Sword","Dagger","Talisman (shapeshift)","Spellcaster (staff or wand)","Minions","Totems","Traps"];
+const $=i=>document.getElementById(i);
+const rnd=n=>{const a=new Uint32Array(1),lim=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n};
+function one(){const i=rnd(10),c=C[i];$("n1").textContent=i+1;$("v1").textContent=c[0];const s=document.createElement("small");s.textContent="Ascendancy: "+c[1+rnd(c.length-1)];s.hidden=!$("asc").checked;$("v1").append(s)}
+$("asc").onchange=()=>{const on=$("asc").checked,s=$("v1").querySelector("small");if(s)s.hidden=!on;$("ra").hidden=!on};
+$("ra").onclick=()=>{const s=$("v1").querySelector("small");if(!s){one();return}const c=C[$("n1").textContent-1],o=c.slice(1).filter(a=>"Ascendancy: "+a!==s.textContent);s.textContent="Ascendancy: "+o[rnd(o.length)]};
+function two(){const i=rnd(12);$("n2").textContent=i+1;$("v2").textContent=W[i]}
+$("r1").onclick=one;$("r2").onclick=two;$("both").onclick=()=>{one();two()};
+const li=(id,t)=>{const e=document.createElement("li");e.textContent=t;$(id).append(e)};
+C.forEach(c=>li("l1",c[0]+": "+c.slice(1).join(", ")));W.forEach(w=>li("l2",w));
+</script></body></html>
